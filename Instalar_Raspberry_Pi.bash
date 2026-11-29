@@ -9,7 +9,6 @@ function run_as_root() {
       bash ./Enable-RpmFusion.bash
 
       # Instalando os Sistemas de arquivos não nativos do linux
-      dnf install --assumeyes ntfs-3g
       dnf install --assumeyes exfat-utils
       dnf install --assumeyes fuse
       dnf install --assumeyes fuse-exfat
@@ -51,6 +50,9 @@ function run_as_root() {
   # Instalando e Configurando o Docker
   bash ./Install-DockerEngine.bash
   bash ./ConfigurarDockerRaspiberry.bash
+
+  # Habilitando o NTFS
+  bash ./Enable-Ntfs.bash
 
   # Instalando pacotes dnf
   instalar_pacotes_dnf
