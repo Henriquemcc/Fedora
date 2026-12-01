@@ -11,7 +11,6 @@ function run_as_root() {
       # Instalando os Sistemas de arquivos não nativos do linux
       dnf install --assumeyes exfat-utils
       dnf install --assumeyes fuse
-      dnf install --assumeyes fuse-exfat
 
       # Instalando o comando para acordar computadores pela rede
       dnf install --assumeyes wol
@@ -53,6 +52,9 @@ function run_as_root() {
 
   # Habilitando o NTFS
   bash ./Enable-Ntfs.bash
+
+  # Habilitando o ExFat
+  bash ./Enable-ExFat.bash
 
   # Instalando pacotes dnf
   instalar_pacotes_dnf
