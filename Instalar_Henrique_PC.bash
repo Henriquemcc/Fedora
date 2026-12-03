@@ -107,6 +107,10 @@ function run_as_root() {
     dnf install --assumeyes detox
     dnf install --assumeyes steam
 
+    # Instalando bibliotecas necessárias para abrir AppImage
+    dnf install --assumeyes fuse-libs.x86_64
+    dnf install --assumeyes fuse-libs.i686
+
     # Instalando o Draw.io
     dnf install --assumeyes "https://github.com/jgraph/drawio-desktop/releases/download/v26.2.15/drawio-x86_64-26.2.15.rpm"
 
