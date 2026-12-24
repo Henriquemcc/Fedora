@@ -1,27 +1,15 @@
 #!/bin/bash
 
-# Importing functions run_as_root and uninstall_rpm_package
-source RunAsRoot.bash
-source RpmPackageManager.bash
+# Defining variables
+scriptUrl="https://linux.firefox.com/"
+scriptDownloadPath="/tmp/firefox-install.sh"
+channel="release"
 
-# Running as root
-run_as_root
+# Creating a directory for storing the script
+mkdir -p $(dirname $scriptDownloadPath)
 
-# Installing Flatpak if it is not installed
-if ! [ "$(command -v flatpak)" ]; then
-    bash ./Install-Flatpak.bash
-fi
+# Downloading the script from the URL provided above
+curl -o "$scriptDownloadPath" --proto '=https' --tlsv1.3 "$scriptUrl"
 
-# Installing firefox from flatpak
-flatpak install --assumeyes https://dl.flathub.org/repo/appstream/org.mozilla.firefox.flatpakref
-
-# Removing firefox from RPM
-uninstall_rpm_package firefox
-
-# Creating a script to link the old executable to the new executable
-link_path="/bin/firefox"
-{
-  echo "#!/bin/bash"
-  echo "flatpak run org.mozilla.firefox \$@"
-} > "$link_path"
-chmod +x "$link_path"
+# Running the downloaded script to install Firefox
+sh $scriptDownloadPath --channel "$channel" --yes
